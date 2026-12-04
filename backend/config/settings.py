@@ -41,9 +41,20 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'rest_framework',
     'corsheaders',
+
+    # GConnect Applications
+    'apps.accounts.apps.AccountsConfig',
+    'apps.profiles.apps.ProfilesConfig',
+    'apps.provinces.apps.ProvincesConfig',
+    'apps.categories.apps.CategoriesConfig',
+    'apps.schemes.apps.SchemesConfig',
+    'apps.eligibility.apps.EligibilityConfig',
+    'apps.documents.apps.DocumentsConfig',
 ]
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
