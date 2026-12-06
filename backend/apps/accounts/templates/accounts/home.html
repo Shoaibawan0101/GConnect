@@ -44,6 +44,23 @@
             border-radius: 6px;
             cursor: pointer;
         }
+        .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-link {
+    color: white;
+    text-decoration: none;
+    background: #166534;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+.profile-link:hover {
+    background: #15803d;
+}
     </style>
 </head>
 
@@ -52,10 +69,18 @@
 <header>
     <h2>GConnect</h2>
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
+    <div class="nav-links">
+
+        <a href="{% url 'profile' %}" class="profile-link">
+            My Profile
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
 </header>
 
 <main>
