@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes | GConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #174c38;
+        }
+
+        .filters, .scheme-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #174c38;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .scheme-card h2 {
+            color: #174c38;
+        }
+
+        .meta {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .apply-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #174c38;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>GConnect - Government Schemes</h1>
+
+    <p>
+        Discover government scholarships, financial assistance
+        and other opportunities.
+    </p>
+
+    <p>
+        Your Province:
+        <strong>
+            {% if user_province %}
+                {{ user_province.name }}
+            {% else %}
+                Not selected
+            {% endif %}
+        </strong>
+    </p>
+
+    {% if not user_province %}
+        <p>Please complete your profile and select your province
+        to view province-specific schemes.</p>
+    {% endif %}
+
+    <div class="filters">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search schemes..."
+                value="{{ search_query }}"
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                    <option
+                        value="{{ category.id }}"
+                        {% if selected_category == category.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Apply Filters</button>
+
+            <a href="{% url 'scheme_list' %}">Clear Filters</a>
+
+        </form>
+
+    </div>
+
+    <h2>Available Schemes</h2>
+
+    {% for scheme in schemes %}
+
+        <div class="scheme-card">
+
+            <h2>{{ scheme.title }}</h2>
+
+            <p>{{ scheme.description }}</p>
+
+            <p class="meta">
+                Organization: {{ scheme.organization|default:"Not specified" }}
+            </p>
+
+            <p class="meta">
+                Province: {{ scheme.province.name }}
+            </p>
+
+            <p class="meta">
+                Category: {{ scheme.category.name }}
+            </p>
+
+            <p class="meta">
+                Application Method: {{ scheme.get_application_method_display }}
+            </p>
+
+            <p class="meta">
+                Deadline:
+                {{ scheme.deadline|default:"Not announced" }}
+            </p>
+
+            {% if scheme.application_url %}
+                <a
+                    class="apply-link"
+                    href="{{ scheme.application_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Application Link
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <p>No schemes are currently available for your selection.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
