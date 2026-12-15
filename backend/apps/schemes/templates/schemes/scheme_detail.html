@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ scheme.title }} | GConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #174c38;
+        }
+
+        .meta {
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .document {
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+
+        .document:last-child {
+            border-bottom: none;
+        }
+
+        .download {
+            display: inline-block;
+            margin-top: 8px;
+            color: #174c38;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #174c38;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{% url 'scheme_list' %}">
+        &larr; Back to Schemes
+    </a>
+
+    <div class="section">
+
+        <h1>{{ scheme.title }}</h1>
+
+        <p>{{ scheme.description }}</p>
+
+        <p class="meta">
+            <strong>Organization:</strong>
+            {{ scheme.organization|default:"Not specified" }}
+        </p>
+
+        <p class="meta">
+            <strong>Province:</strong> {{ scheme.province.name }}
+        </p>
+
+        <p class="meta">
+            <strong>Category:</strong> {{ scheme.category.name }}
+        </p>
+
+        <p class="meta">
+            <strong>Application Method:</strong>
+            {{ scheme.get_application_method_display }}
+        </p>
+
+        <p class="meta">
+            <strong>Deadline:</strong>
+            {{ scheme.deadline|default:"Not announced" }}
+        </p>
+
+        {% if scheme.eligibility_summary %}
+            <h2>Eligibility</h2>
+            <p>{{ scheme.eligibility_summary|linebreaks }}</p>
+        {% endif %}
+
+        {% if scheme.application_url %}
+            <a href="{{ scheme.application_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Official Application Link
+            </a>
+        {% endif %}
+
+    </div>
+
+    <div class="section">
+
+        <h2>Required Documents</h2>
+
+        {% for document in documents %}
+
+            <div class="document">
+
+                <h3>{{ document.name }}</h3>
+
+                <p>
+                    {% if document.is_mandatory %}
+                        <strong>Mandatory</strong>
+                    {% else %}
+                        Optional
+                    {% endif %}
+                </p>
+
+                {% if document.description %}
+                    <p>{{ document.description|linebreaks }}</p>
+                {% endif %}
+
+                {% if document.attachment %}
+                    <a class="download"
+                       href="{{ document.attachment.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Download Official Document
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty">
+                No document requirements have been added for this scheme yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

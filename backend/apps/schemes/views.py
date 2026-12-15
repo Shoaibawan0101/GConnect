@@ -1,5 +1,5 @@
 
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 
@@ -71,5 +71,49 @@ def scheme_list(request):
     return render(
         request,
         'schemes/scheme_list.html',
+        context
+    )
+
+@login_required
+def scheme_detail(request, scheme_id):
+
+    try:
+        profile = Profile.objects.get(user=request.user)
+        user_province = profile.province
+    except Profile.DoesNotExist:
+        user_province = None
+
+    schemes = Scheme.objects.filter(
+        is_active=True
+    ).select_related(
+        'province',
+        'category'
+    )
+
+    if user_province:
+        schemes = schemes.filter(
+            Q(province__is_federal=True) |
+            Q(province=user_province)
+        )
+    else:
+        schemes = schemes.filter(
+            province__is_federal=True
+        )
+
+    scheme = get_object_or_404(
+        schemes,
+        id=scheme_id
+    )
+
+    documents = scheme.required_documents.all()
+
+    context = {
+        'scheme': scheme,
+        'documents': documents,
+    }
+
+    return render(
+        request,
+        'schemes/scheme_detail.html',
         context
     )
