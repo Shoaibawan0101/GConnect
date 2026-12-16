@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Profile | GConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #173b63;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .profile-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .profile-link:hover {
+            background: #104e82;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #1769aa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Complete Your Profile First</h1>
+
+        <p>
+            Welcome to GConnect. To view government schemes
+            and check your eligibility, you must complete
+            your profile information first.
+        </p>
+
+        {% if profile %}
+            <p>
+                Your profile is currently
+                <span class="percentage">
+                    {{ profile.completion_percentage }}% complete.
+                </span>
+            </p>
+        {% else %}
+            <p>You have not created your profile yet.</p>
+        {% endif %}
+
+        <a href="{% url 'profile' %}" class="profile-link">
+            Complete My Profile
+        </a>
+
+    </div>
+
+</body>
+</html>

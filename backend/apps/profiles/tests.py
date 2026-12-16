@@ -74,7 +74,9 @@ class ProfileModelTests(TestCase):
             domicile='Test Domicile',
             date_of_birth=date(2000, 1, 1),
             education='Bachelor',
-            monthly_income=Decimal('50000.00')
+            monthly_income=Decimal('50000.00'),
+            profession='Employed',
+            education_status='Educated'
         )
 
         self.assertEqual(profile.completion_percentage, 100)
@@ -96,7 +98,9 @@ class ProfileFormTests(TestCase):
             'domicile': 'Mianwali',
             'date_of_birth': '2000-01-01',
             'education': 'Bachelor',
-            'monthly_income': '50000'
+            'monthly_income': '50000',
+            'profession': 'Employed',
+            'education_status': 'Educated',
         })
 
         self.assertTrue(form.is_valid(), form.errors)
@@ -166,7 +170,9 @@ class ProfileViewTests(TestCase):
                 'domicile': 'Mianwali',
                 'date_of_birth': '2000-01-01',
                 'education': 'Bachelor',
-                'monthly_income': '50000'
+                'monthly_income': '50000',
+                'profession': 'Employed',
+                'education_status': 'Educated',
             }
         )
 

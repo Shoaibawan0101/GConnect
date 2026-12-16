@@ -9,6 +9,7 @@ from apps.schemes.models import Scheme
 from apps.provinces.models import Province
 from apps.categories.models import Category
 from apps.profiles.models import Profile
+from apps.eligibility.models import Eligibility
 
 
 User = get_user_model()
@@ -106,11 +107,22 @@ class SchemeDocumentDetailTests(TestCase):
             password='TestPass123!'
         )
 
+        # Complete student profile
         Profile.objects.create(
             user=self.user,
-            province=self.punjab
+            province=self.punjab,
+            district='Lahore',
+            domicile='Punjab',
+            date_of_birth='2003-05-15',
+            monthly_income=0,
+            profession='Student',
+            education='Bachelor',
+            institution_name='Test University',
+            program_name='BS Computer Science',
+            current_year_semester='5th Semester'
         )
 
+        # Federal scheme
         self.federal_scheme = Scheme.objects.create(
             title='Federal Scholarship',
             description='Federal scholarship',
@@ -118,6 +130,7 @@ class SchemeDocumentDetailTests(TestCase):
             category=self.category
         )
 
+        # Punjab scheme
         self.punjab_scheme = Scheme.objects.create(
             title='Punjab Scholarship',
             description='Punjab scholarship',
@@ -125,11 +138,30 @@ class SchemeDocumentDetailTests(TestCase):
             category=self.category
         )
 
+        # Sindh scheme
         self.sindh_scheme = Scheme.objects.create(
             title='Sindh Scholarship',
             description='Sindh scholarship',
             province=self.sindh,
             category=self.category
+        )
+
+        # Eligibility criteria for Federal scheme
+        Eligibility.objects.create(
+            scheme=self.federal_scheme,
+            profession='Student'
+        )
+
+        # Eligibility criteria for Punjab scheme
+        Eligibility.objects.create(
+            scheme=self.punjab_scheme,
+            profession='Student'
+        )
+
+        # Eligibility criteria for Sindh scheme
+        Eligibility.objects.create(
+            scheme=self.sindh_scheme,
+            profession='Student'
         )
 
         Document.objects.create(
@@ -186,3 +218,57 @@ class SchemeDocumentDetailTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+
+    def test_incomplete_profile_cannot_access_scheme_detail(self):
+        incomplete_user = User.objects.create_user(
+            cnic='1234567890124',
+            email='incomplete@example.com',
+            full_name='Incomplete User',
+            contact_number='03001234568',
+            password='TestPass123!'
+        )
+
+        Profile.objects.create(
+            user=incomplete_user,
+            province=self.punjab
+        )
+
+        self.client.force_login(incomplete_user)
+
+        response = self.client.get(
+            reverse(
+                'scheme_detail',
+                args=[self.punjab_scheme.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(
+            response,
+            'schemes/profile_incomplete.html'
+        )
+        self.assertContains(response, 'Complete Your Profile First')
+
+    def test_user_without_profile_cannot_access_scheme_detail(self):
+        new_user = User.objects.create_user(
+            cnic='1234567890125',
+            email='noprofile@example.com',
+            full_name='No Profile User',
+            contact_number='03001234569',
+            password='TestPass123!'
+        )
+
+        self.client.force_login(new_user)
+
+        response = self.client.get(
+            reverse(
+                'scheme_detail',
+                args=[self.punjab_scheme.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(
+            response,
+            'schemes/profile_incomplete.html'
+        )

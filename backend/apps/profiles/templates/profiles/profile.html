@@ -24,30 +24,25 @@
             padding: 20px 8%;
         }
 
-        header h2 {
-            margin: 0;
-        }
-
         .container {
-            max-width: 750px;
+            max-width: 850px;
             margin: 35px auto;
             padding: 30px;
             background: white;
             border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
         }
 
-        .progress {
-            background: #e5eaf0;
-            height: 12px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 12px 0;
+        .section {
+            margin-top: 28px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
         }
 
-        .progress-bar {
-            background: #16865b;
-            height: 100%;
+        .section h3 {
+            margin-top: 0;
+            color: #12345a;
         }
 
         label {
@@ -75,13 +70,21 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #1d4c7e;
+        .progress {
+            background: #e5eaf0;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-bar {
+            background: #16865b;
+            height: 100%;
         }
 
         .messages {
             color: #16865b;
-            margin-bottom: 15px;
         }
 
         .errors {
@@ -93,7 +96,10 @@
             display: inline-block;
             margin-top: 20px;
             color: #12345a;
-            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
 </head>
@@ -108,7 +114,10 @@
 
     <h2>Complete Your Profile</h2>
 
-    <p>Keep your information updated to find relevant government schemes.</p>
+    <p>
+        Provide accurate information to discover government
+        schemes relevant to your situation.
+    </p>
 
     <h3>Profile Completion: {{ profile.completion_percentage }}%</h3>
 
@@ -127,27 +136,166 @@
     <form method="POST">
         {% csrf_token %}
 
-        {% for field in form %}
-            <label for="{{ field.id_for_label }}">
-                {{ field.label }}
-            </label>
-
-            {{ field }}
-
-            {% if field.help_text %}
-                <small>{{ field.help_text }}</small>
-            {% endif %}
-
-            {% for error in field.errors %}
-                <p class="errors">{{ error }}</p>
-            {% endfor %}
-        {% endfor %}
-
         {% if form.non_field_errors %}
             <div class="errors">
                 {{ form.non_field_errors }}
             </div>
         {% endif %}
+
+        <div class="section">
+            <h3>Basic Information</h3>
+
+            {% for field in form %}
+                {% if field.name == 'province' or field.name == 'district' or field.name == 'domicile' or field.name == 'date_of_birth' or field.name == 'monthly_income' %}
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="errors">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h3>Profession Information</h3>
+
+            <label for="{{ form.profession.id_for_label }}">
+                Current Profession
+            </label>
+            {{ form.profession }}
+
+            {% for error in form.profession.errors %}
+                <p class="errors">{{ error }}</p>
+            {% endfor %}
+
+            <div id="education-status-section">
+                <label for="{{ form.education_status.id_for_label }}">
+                    Education Status
+                </label>
+                {{ form.education_status }}
+
+                {% for error in form.education_status.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section hidden" id="education-section">
+            <h3>Education Information</h3>
+
+            <label for="{{ form.education.id_for_label }}">
+                Education Level / Highest Qualification
+            </label>
+            {{ form.education }}
+
+            {% for error in form.education.errors %}
+                <p class="errors">{{ error }}</p>
+            {% endfor %}
+
+            <div id="student-details">
+                <label for="{{ form.institution_name.id_for_label }}">
+                    Institution Name
+                </label>
+                {{ form.institution_name }}
+
+                {% for error in form.institution_name.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                <label for="{{ form.program_name.id_for_label }}">
+                    Degree / Program Name
+                </label>
+                {{ form.program_name }}
+
+                {% for error in form.program_name.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                <label for="{{ form.current_year_semester.id_for_label }}">
+                    Current Year / Semester
+                </label>
+                {{ form.current_year_semester }}
+
+                {% for error in form.current_year_semester.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div id="academic-marks">
+                <h3>Matric Marks</h3>
+
+                <label for="{{ form.matric_obtained_marks.id_for_label }}">
+                    Obtained Marks
+                </label>
+                {{ form.matric_obtained_marks }}
+
+                {% for error in form.matric_obtained_marks.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                <label for="{{ form.matric_total_marks.id_for_label }}">
+                    Total Marks
+                </label>
+                {{ form.matric_total_marks }}
+
+                {% for error in form.matric_total_marks.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                {% if profile.matric_percentage != None %}
+                    <p>Matric Percentage: {{ profile.matric_percentage }}%</p>
+                {% endif %}
+
+                <h3>Intermediate Marks</h3>
+
+                <label for="{{ form.intermediate_obtained_marks.id_for_label }}">
+                    Obtained Marks
+                </label>
+                {{ form.intermediate_obtained_marks }}
+
+                {% for error in form.intermediate_obtained_marks.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                <label for="{{ form.intermediate_total_marks.id_for_label }}">
+                    Total Marks
+                </label>
+                {{ form.intermediate_total_marks }}
+
+                {% for error in form.intermediate_total_marks.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                {% if profile.intermediate_percentage != None %}
+                    <p>Intermediate Percentage: {{ profile.intermediate_percentage }}%</p>
+                {% endif %}
+            </div>
+
+            <div id="gpa-section">
+                <h3>Current Degree GPA / CGPA</h3>
+
+                <label for="{{ form.current_gpa.id_for_label }}">
+                    Current GPA / CGPA
+                </label>
+                {{ form.current_gpa }}
+
+                {% for error in form.current_gpa.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+
+                <label for="{{ form.gpa_scale.id_for_label }}">
+                    GPA Scale (e.g. 4.00 or 5.00)
+                </label>
+                {{ form.gpa_scale }}
+
+                {% for error in form.gpa_scale.errors %}
+                    <p class="errors">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
 
         <button type="submit">Save Profile</button>
 
@@ -158,6 +306,53 @@
     </a>
 
 </div>
+
+<script>
+    const profession = document.getElementById('id_profession');
+    const educationStatus = document.getElementById('id_education_status');
+
+    const statusSection = document.getElementById('education-status-section');
+    const educationSection = document.getElementById('education-section');
+    const studentDetails = document.getElementById('student-details');
+    const academicMarks = document.getElementById('academic-marks');
+    const gpaSection = document.getElementById('gpa-section');
+
+    function updateEducationFields() {
+
+        const selectedProfession = profession.value;
+        const selectedStatus = educationStatus.value;
+
+        educationSection.classList.add('hidden');
+        statusSection.classList.add('hidden');
+        studentDetails.classList.add('hidden');
+        academicMarks.classList.add('hidden');
+        gpaSection.classList.add('hidden');
+
+        if (selectedProfession === 'Student') {
+
+            educationSection.classList.remove('hidden');
+            studentDetails.classList.remove('hidden');
+            academicMarks.classList.remove('hidden');
+            gpaSection.classList.remove('hidden');
+
+        } else if (selectedProfession !== '') {
+
+            statusSection.classList.remove('hidden');
+
+            if (selectedStatus === 'Educated') {
+
+                educationSection.classList.remove('hidden');
+                academicMarks.classList.remove('hidden');
+
+            }
+        }
+    }
+
+    profession.addEventListener('change', updateEducationFields);
+    educationStatus.addEventListener('change', updateEducationFields);
+
+    updateEducationFields();
+</script>
 
 </body>
 </html>
