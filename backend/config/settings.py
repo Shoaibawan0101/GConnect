@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'apps.provinces.apps.ProvincesConfig',
     'apps.categories.apps.CategoriesConfig',
     'apps.schemes.apps.SchemesConfig',
+    'apps.saved_schemes.apps.SavedSchemesConfig',
     'apps.eligibility.apps.EligibilityConfig',
     'apps.documents.apps.DocumentsConfig',
 ]

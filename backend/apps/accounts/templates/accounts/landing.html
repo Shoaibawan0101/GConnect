@@ -1,0 +1,751 @@
+
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}GConnect | Government Opportunities Across Pakistan{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        background: linear-gradient(120deg, #103f25, #17643a);
+        color: white;
+        padding: 85px 22px;
+    }
+
+    .hero-inner {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.3fr .7fr;
+        align-items: center;
+        gap: 45px;
+    }
+
+    .hero-label, .eyebrow {
+        display: inline-block;
+        color: #21804b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+    }
+
+    .hero-label {
+        color: #e5c16b;
+        background: rgba(255,255,255,.12);
+        padding: 9px 15px;
+        border-radius: 30px;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 5vw, 55px);
+        line-height: 1.16;
+        margin: 0 0 22px;
+    }
+
+    .hero h1 span { color: #e5c16b; }
+
+    .hero-description {
+        color: #e1eee5;
+        font-size: 16px;
+        line-height: 1.9;
+        max-width: 680px;
+        margin-bottom: 28px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 14px 23px;
+        border-radius: 7px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .hero-btn-primary {
+        background: #e5c16b;
+        color: #173b26;
+    }
+
+    .hero-btn-primary:hover {
+        background: #f0d58d;
+        transform: translateY(-2px);
+    }
+
+    .hero-btn-outline {
+        color: white;
+        border: 1px solid rgba(255,255,255,.6);
+    }
+
+    .hero-btn-outline:hover {
+        background: rgba(255,255,255,.12);
+    }
+
+    .hero-visual {
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        max-width: 420px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 5px solid rgba(255,255,255,.2);
+        box-shadow: 0 18px 45px rgba(0,0,0,.25);
+    }
+
+    .hero-photo-label {
+        position: absolute;
+        bottom: 5px;
+        left: 10px;
+        background: white;
+        color: #14532d;
+        padding: 13px 18px;
+        border-radius: 9px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .section-wrapper {
+        max-width: 1280px;
+        margin: auto;
+        padding: 72px 22px;
+    }
+
+    .section-heading {
+        max-width: 760px;
+        text-align: center;
+        margin: 0 auto 38px;
+    }
+
+    .section-heading h2, .about-copy h2 {
+        color: #14532d;
+        font-size: 32px;
+        margin: 11px 0 13px;
+    }
+
+    .section-heading p, .about-copy p {
+        color: #64748b;
+        line-height: 1.85;
+    }
+
+    /* Regional photograph cards */
+
+    .province-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .province-card {
+        background: white;
+        border: 1px solid #e2e8e0;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(15,45,27,.07);
+        transition: .25s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .province-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 13px 28px rgba(15,45,27,.14);
+    }
+
+    .province-image {
+        height: 175px;
+        position: relative;
+        overflow: hidden;
+        background: #dce9df;
+    }
+
+    .province-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform .35s;
+    }
+
+    .province-card:hover .province-image img {
+        transform: scale(1.07);
+    }
+
+    .province-image::after {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(transparent, rgba(0,0,0,.45));
+    }
+
+    .province-content {
+        padding: 19px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .province-content h3 {
+        color: #14532d;
+        font-size: 18px;
+        margin: 0 0 9px;
+    }
+
+    .province-content p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.75;
+        margin: 0 0 18px;
+        flex: 1;
+    }
+
+    .province-button {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        background: #14532d;
+        color: white;
+        padding: 11px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .province-button:hover {
+        background: #103f25;
+    }
+
+    .province-note {
+        margin-top: 25px;
+        padding: 17px;
+        border-radius: 8px;
+        background: #eaf5ee;
+        color: #315d40;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* About */
+
+    .about-section { background: white; }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+    }
+
+    .about-copy h2 {
+        line-height: 1.3;
+        margin: 12px 0 18px;
+    }
+
+    .about-copy p { margin-bottom: 15px; }
+
+    .about-visual {
+        min-height: 330px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .about-visual img {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .about-overlay {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 35px 25px 24px;
+        color: white;
+        background: linear-gradient(transparent, rgba(0,0,0,.8));
+    }
+
+    .about-overlay h3 {
+        margin: 0 0 7px;
+        font-size: 22px;
+    }
+
+    .about-overlay p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Features */
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 25px;
+        border: 1px solid #e2e8e0;
+        border-radius: 12px;
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf5ee;
+        color: #14532d;
+        border-radius: 10px;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+        color: #14532d;
+        font-size: 18px;
+        margin: 0 0 9px;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.8;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* Steps */
+
+    .steps-section { background: #eaf5ee; }
+
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .step-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .step-number {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        background: #14532d;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .step-card h3 {
+        color: #14532d;
+        font-size: 17px;
+        margin: 0 0 8px;
+    }
+
+    .step-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        max-width: 1200px;
+        margin: 65px auto;
+        padding: 0 22px;
+    }
+
+    .cta-box {
+        background: linear-gradient(120deg, #14532d, #26754a);
+        border-radius: 15px;
+        padding: 48px 30px;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-box h2 {
+        font-size: 30px;
+        margin: 0 0 12px;
+    }
+
+    .cta-box p {
+        color: #e1eee5;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 0 auto 23px;
+    }
+
+    @media(max-width: 1050px) {
+        .province-grid { grid-template-columns: repeat(3, 1fr); }
+        .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 750px) {
+        .hero-inner, .about-grid { grid-template-columns: 1fr; }
+        .hero-inner { text-align: center; }
+        .hero-description { margin-left: auto; margin-right: auto; }
+        .hero-actions { justify-content: center; }
+        .hero-visual { min-height: 260px; }
+        .hero-visual img { height: 260px; }
+        .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 520px) {
+        .hero { padding: 58px 18px; }
+        .hero h1 { font-size: 35px; }
+        .hero-description { font-size: 15px; }
+        .province-grid, .feature-grid, .steps-grid {
+            grid-template-columns: 1fr;
+        }
+        .section-wrapper { padding: 48px 17px; }
+        .section-heading h2, .about-copy h2 { font-size: 26px; }
+        .cta-box { padding: 35px 20px; }
+        .cta-box h2 { font-size: 25px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <span class="hero-label">Pakistan's Government Opportunities Platform</span>
+
+            <h1>
+                Discover Government
+                <span>Opportunities</span>
+                Made for You
+            </h1>
+
+            <p class="hero-description">
+                Finding the right government scheme should not be difficult.
+                GConnect brings information about scholarships, financial
+                assistance, youth initiatives, subsidies and other public
+                opportunities together in one convenient platform.
+
+                Explore available opportunities, understand their eligibility
+                requirements and find official application information relevant
+                to your circumstances.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'register' %}" class="hero-btn hero-btn-primary">
+                    Get Started
+                </a>
+                <a href="{% url 'login' %}" class="hero-btn hero-btn-outline">
+                    Sign In to Your Account
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="{% static 'accounts/images/federal.webp' %}"
+                 alt="Faisal Mosque in Islamabad">
+            <div class="hero-photo-label">Government Opportunities Across Pakistan</div>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrapper">
+    <div class="section-heading">
+        <span class="eyebrow">Explore by Region</span>
+        <h2>Government Opportunities Across Pakistan</h2>
+        <p>
+            Government initiatives are introduced at federal and provincial
+            levels. Explore the regions below to learn about the opportunities
+            covered by GConnect. Sign in or create an account to access schemes
+            according to your profile, province and eligibility.
+        </p>
+    </div>
+
+    <div class="province-grid">
+
+        <article class="province-card">
+            <div class="province-image">
+                <img src="{% static 'accounts/images/federal.webp' %}"
+                     alt="Faisal Mosque, Islamabad" loading="lazy">
+            </div>
+            <div class="province-content">
+                <h3>Federal</h3>
+                <p>
+                    Discover national scholarships, youth initiatives,
+                    financial support and other federal government programs.
+                </p>
+                <a href="{% url 'login' %}" class="province-button">Sign In to Explore</a>
+            </div>
+        </article>
+
+        <article class="province-card">
+            <div class="province-image">
+                <img src="{% static 'accounts/images/punjab.webp' %}"
+                     alt="Badshahi Mosque, Lahore" loading="lazy">
+            </div>
+            <div class="province-content">
+                <h3>Punjab</h3>
+                <p>
+                    Explore educational assistance, student initiatives,
+                    subsidies and public welfare programs in Punjab.
+                </p>
+                <a href="{% url 'login' %}" class="province-button">Sign In to Explore</a>
+            </div>
+        </article>
+
+        <article class="province-card">
+            <div class="province-image">
+                <img src="{% static 'accounts/images/kp.webp' %}"
+                     alt="Swat Valley, Khyber Pakhtunkhwa" loading="lazy">
+            </div>
+            <div class="province-content">
+                <h3>Khyber Pakhtunkhwa</h3>
+                <p>
+                    Find information about educational support, youth
+                    development and provincial assistance initiatives.
+                </p>
+                <a href="{% url 'login' %}" class="province-button">Sign In to Explore</a>
+            </div>
+        </article>
+
+        <article class="province-card">
+            <div class="province-image">
+                <img src="{% static 'accounts/images/sindh.webp' %}"
+                     alt="Mohenjo-daro archaeological site, Sindh" loading="lazy">
+            </div>
+            <div class="province-content">
+                <h3>Sindh</h3>
+                <p>
+                    Explore provincial scholarships, financial support,
+                    development initiatives and public welfare schemes.
+                </p>
+                <a href="{% url 'login' %}" class="province-button">Sign In to Explore</a>
+            </div>
+        </article>
+
+        <article class="province-card">
+            <div class="province-image">
+                <img src="{% static 'accounts/images/balochistan.webp' %}"
+                     alt="Princess of Hope, Balochistan" loading="lazy">
+            </div>
+            <div class="province-content">
+                <h3>Balochistan</h3>
+                <p>
+                    Discover educational opportunities, assistance programs
+                    and other initiatives for eligible residents.
+                </p>
+                <a href="{% url 'login' %}" class="province-button">Sign In to Explore</a>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="province-note">
+        <strong>Important:</strong>
+        Signing in does not allow users to select another province to bypass
+        eligibility restrictions. Available schemes are determined by the
+        province recorded in the user's profile and the applicable eligibility
+        criteria.
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="section-wrapper">
+        <div class="about-grid">
+            <div class="about-copy">
+                <span class="eyebrow">About GConnect</span>
+                <h2>Making Government Opportunities Easier to Discover</h2>
+
+                <p>
+                    Government departments introduce different programs
+                    to support students, families, young people and other
+                    eligible citizens. However, information about these
+                    opportunities can be spread across different websites
+                    and official announcements.
+                </p>
+
+                <p>
+                    GConnect aims to make this information easier to discover
+                    by organizing available government schemes in a single
+                    platform. Users can create a profile, provide relevant
+                    personal and educational information and explore schemes
+                    that match their recorded details and the eligibility
+                    requirements configured on the platform.
+                </p>
+
+                <p>
+                    The platform also provides scheme descriptions,
+                    application deadlines, document requirements and
+                    official application links where available.
+                </p>
+
+                <a href="{% url 'register' %}" class="hero-btn hero-btn-primary">
+                    Join GConnect
+                </a>
+            </div>
+
+            <div class="about-visual">
+                <img src="{% static 'accounts/images/punjab.webp' %}"
+                     alt="Historic architecture in Lahore" loading="lazy">
+                <div class="about-overlay">
+                    <h3>Information in One Place</h3>
+                    <p>
+                        Explore organized government opportunities,
+                        understand their requirements and find relevant
+                        official application information.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-wrapper" id="features">
+    <div class="section-heading">
+        <span class="eyebrow">Platform Features</span>
+        <h2>What You Can Do with GConnect</h2>
+        <p>
+            GConnect is designed to make exploring government opportunities
+            more organized, understandable and convenient.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+        <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Explore Government Schemes</h3>
+            <p>
+                Browse organized information about scholarships,
+                financial assistance, youth programs, subsidies
+                and other opportunities.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Personalized Eligibility</h3>
+            <p>
+                Discover schemes according to your recorded profile
+                information and the eligibility criteria available
+                for each scheme.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Province-Based Opportunities</h3>
+            <p>
+                Access federal opportunities along with schemes
+                associated with your recorded province.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Document Information</h3>
+            <p>
+                Review document requirements and download official
+                forms and attachments where provided.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">05</div>
+            <h3>Save Interesting Schemes</h3>
+            <p>
+                Save relevant schemes to your personal list so
+                you can easily revisit their information later.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">06</div>
+            <h3>Official Application Links</h3>
+            <p>
+                Find the official application website or instructions
+                provided for each government opportunity.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="steps-section">
+    <div class="section-wrapper">
+        <div class="section-heading">
+            <span class="eyebrow">Getting Started</span>
+            <h2>How GConnect Works</h2>
+            <p>
+                Follow a few simple steps to explore government
+                opportunities relevant to your profile.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+            <article class="step-card">
+                <div class="step-number">1</div>
+                <h3>Create an Account</h3>
+                <p>Register using your CNIC and the required account information.</p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">2</div>
+                <h3>Complete Your Profile</h3>
+                <p>Provide your province, personal details, profession and relevant education information.</p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">3</div>
+                <h3>Explore Eligible Schemes</h3>
+                <p>Browse federal and your province's opportunities that match the configured criteria.</p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">4</div>
+                <h3>Visit Official Sources</h3>
+                <p>Review requirements and use the official application link or instructions where available.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-box">
+        <h2>Start Exploring Opportunities Today</h2>
+        <p>
+            Create your GConnect account, complete your profile
+            and discover government schemes that may match
+            your circumstances.
+        </p>
+        <a href="{% url 'register' %}" class="hero-btn hero-btn-primary">
+            Create Your Free Account
+        </a>
+    </div>
+</section>
+
+{% endblock %}

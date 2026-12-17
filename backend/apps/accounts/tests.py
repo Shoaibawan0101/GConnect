@@ -46,7 +46,7 @@ class AuthenticationTests(TestCase):
 
         self.assertRedirects(response, reverse('home'))
 
-        # 4. Verify access to protected home page
+        # 4. Verify access to authenticated dashboard
         response = self.client.get(reverse('home'))
 
         self.assertEqual(response.status_code, 200)
@@ -54,12 +54,12 @@ class AuthenticationTests(TestCase):
         # 5. Logout
         response = self.client.post(reverse('logout'))
 
-        self.assertRedirects(response, reverse('login'))
+        self.assertRedirects(response, reverse('home'))
 
-        # 6. Verify home page is protected after logout
+        # 6. Verify public landing page loads after logout
         response = self.client.get(reverse('home'))
 
-        self.assertRedirects(response, reverse('login'))
+        self.assertEqual(response.status_code, 200)
 
     def test_authentication_pages_load(self):
 
