@@ -1,313 +1,671 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | GConnect</title>
+{% extends 'accounts/base.html' %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}My Profile | GConnect{% endblock %}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fa;
-            color: #263445;
-        }
+{% block extra_css %}
+<style>
+    .profile-page {
+        max-width: 1050px;
+        margin: 40px auto;
+        padding: 0 22px 50px;
+        color: #263445;
+    }
 
-        header {
-            background: #12345a;
-            color: white;
-            padding: 20px 8%;
-        }
+    .profile-heading {
+        margin-bottom: 25px;
+    }
 
-        .container {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-        }
+    .profile-heading h1 {
+        color: #12345a;
+        font-size: 30px;
+        margin: 0 0 10px;
+    }
 
-        .section {
-            margin-top: 28px;
-            padding: 20px;
-            background: #f8fafc;
-            border: 1px solid #e0e6ed;
-            border-radius: 8px;
-        }
+    .profile-heading p {
+        color: #64748b;
+        line-height: 1.7;
+        margin: 0;
+    }
 
-        .section h3 {
-            margin-top: 0;
-            color: #12345a;
-        }
+    .profile-overview {
+        background: linear-gradient(120deg, #12345a, #1d527e);
+        color: white;
+        padding: 27px;
+        border-radius: 15px;
+        margin: 25px 0;
+        box-shadow: 0 8px 25px rgba(18, 52, 90, 0.12);
+    }
 
-        label {
-            display: block;
-            margin: 18px 0 7px;
-            font-weight: bold;
-        }
+    .overview-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
 
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd5df;
-            border-radius: 6px;
-            font-size: 15px;
-        }
+    .overview-top h2 {
+        margin: 0;
+        font-size: 21px;
+    }
 
-        button {
+    .completion-number {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .progress-track {
+        height: 12px;
+        background: rgba(255,255,255,0.22);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 18px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #42d39b;
+        border-radius: 20px;
+        transition: width 0.3s ease;
+    }
+
+    .overview-note {
+        margin: 12px 0 0;
+        font-size: 14px;
+        color: #e0eaf5;
+    }
+
+    .profile-form {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 22px rgba(15, 23, 42, 0.045);
+    }
+
+    .form-section {
+        margin-bottom: 28px;
+        padding: 25px;
+        background: #f8fafc;
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 15px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-number {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e4edf7;
+        color: #12345a;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .section-heading h2 {
+        color: #12345a;
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .section-description {
+        color: #64748b;
+        font-size: 13px;
+        margin: 5px 0 0;
+    }
+
+    .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 22px;
+    }
+
+    .field-group {
+        margin-bottom: 17px;
+        min-width: 0;
+    }
+
+    .field-group label {
+        display: block;
+        font-weight: 600;
+        color: #334155;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: white;
+        color: #263445;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+        border-color: #2873ad;
+        box-shadow: 0 0 0 3px rgba(40, 115, 173, 0.12);
+    }
+
+    .field-group input[type="checkbox"] {
+        width: auto;
+        min-height: auto;
+    }
+
+    .field-help {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .field-error,
+    .form-errors {
+        color: #c0392b;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .form-errors ul,
+    .field-error ul {
+        margin: 5px 0;
+        padding-left: 20px;
+    }
+
+    .academic-subheading {
+        color: #12345a;
+        font-size: 16px;
+        margin: 20px 0 12px;
+    }
+
+    .percentage-note {
+        display: inline-block;
+        background: #e8f5ee;
+        color: #16734c;
+        padding: 8px 12px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 3px 0 15px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .save-button {
+        border: none;
+        border-radius: 8px;
+        background: #12345a;
+        color: white;
+        padding: 13px 25px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .save-button:hover {
+        background: #1c4c78;
+        transform: translateY(-1px);
+    }
+
+    .back-link {
+        display: inline-block;
+        text-decoration: none;
+        color: #12345a;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+    }
+
+    .back-link:hover {
+        background: #f1f5f9;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    @media (max-width: 650px) {
+        .profile-page {
             margin-top: 25px;
-            padding: 13px 25px;
-            border: none;
-            border-radius: 6px;
-            background: #12345a;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
+            padding: 0 14px 35px;
         }
 
-        .progress {
-            background: #e5eaf0;
-            height: 12px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 12px 0;
+        .profile-heading h1 {
+            font-size: 25px;
         }
 
-        .progress-bar {
-            background: #16865b;
-            height: 100%;
+        .profile-overview {
+            padding: 21px;
         }
 
-        .messages {
-            color: #16865b;
+        .profile-form {
+            padding: 16px;
         }
 
-        .errors {
-            color: #c0392b;
-            font-size: 14px;
+        .form-section {
+            padding: 17px;
         }
 
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: #12345a;
+        .field-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
         }
 
-        .hidden {
-            display: none;
+        .form-actions {
+            flex-direction: column;
+            align-items: stretch;
         }
-    </style>
-</head>
 
-<body>
+        .save-button,
+        .back-link {
+            text-align: center;
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
 
-<header>
-    <h2>GConnect | My Profile</h2>
-</header>
 
-<div class="container">
+{% block content %}
 
-    <h2>Complete Your Profile</h2>
+<div class="profile-page">
 
-    <p>
-        Provide accurate information to discover government
-        schemes relevant to your situation.
-    </p>
-
-    <h3>Profile Completion: {{ profile.completion_percentage }}%</h3>
-
-    <div class="progress">
-        <div class="progress-bar"
-             style="width: {{ profile.completion_percentage }}%">
-        </div>
+    <div class="profile-heading">
+        <h1>My Profile</h1>
+        <p>
+            Manage your personal, educational and financial information.
+            GConnect uses these details to identify government schemes
+            that match your eligibility.
+        </p>
     </div>
 
-    {% if messages %}
-        {% for message in messages %}
-            <p class="messages">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+    <div class="profile-overview">
 
-    <form method="POST">
-        {% csrf_token %}
-
-        {% if form.non_field_errors %}
-            <div class="errors">
-                {{ form.non_field_errors }}
+        <div class="overview-top">
+            <div>
+                <h2>Profile Completion</h2>
+                <p class="overview-note">
+                    Keep your information accurate and up to date.
+                </p>
             </div>
-        {% endif %}
 
-        <div class="section">
-            <h3>Basic Information</h3>
+            <div class="completion-number">
+                {{ profile.completion_percentage }}%
+            </div>
+        </div>
 
-            {% for field in form %}
-                {% if field.name == 'province' or field.name == 'district' or field.name == 'domicile' or field.name == 'date_of_birth' or field.name == 'monthly_income' %}
-                    <label for="{{ field.id_for_label }}">
-                        {{ field.label }}
-                    </label>
-                    {{ field }}
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ profile.completion_percentage }}%;">
+            </div>
+        </div>
 
-                    {% for error in field.errors %}
-                        <p class="errors">{{ error }}</p>
+    </div>
+
+
+    <div class="profile-form">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+
+            <!-- BASIC INFORMATION -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="section-number">01</div>
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p class="section-description">
+                            Your location and personal details.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="field-grid">
+
+                    {% for field in form %}
+                        {% if field.name == 'province' or field.name == 'district' or field.name == 'domicile' or field.name == 'date_of_birth' or field.name == 'monthly_income' %}
+
+                            <div class="field-group">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <div class="field-help">
+                                        {{ field.help_text }}
+                                    </div>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
                     {% endfor %}
-                {% endif %}
-            {% endfor %}
-        </div>
 
-        <div class="section">
-            <h3>Profession Information</h3>
+                </div>
 
-            <label for="{{ form.profession.id_for_label }}">
-                Current Profession
-            </label>
-            {{ form.profession }}
+            </section>
 
-            {% for error in form.profession.errors %}
-                <p class="errors">{{ error }}</p>
-            {% endfor %}
 
-            <div id="education-status-section">
-                <label for="{{ form.education_status.id_for_label }}">
-                    Education Status
-                </label>
-                {{ form.education_status }}
+            <!-- PROFESSION INFORMATION -->
+            <section class="form-section">
 
-                {% for error in form.education_status.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
+                <div class="section-heading">
+                    <div class="section-number">02</div>
+                    <div>
+                        <h2>Profession Information</h2>
+                        <p class="section-description">
+                            Tell us about your current professional status.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="field-group">
+
+                    <label for="{{ form.profession.id_for_label }}">
+                        Current Profession
+                    </label>
+
+                    {{ form.profession }}
+
+                    {% for error in form.profession.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+
+                <div id="education-status-section" class="field-group">
+
+                    <label for="{{ form.education_status.id_for_label }}">
+                        Education Status
+                    </label>
+
+                    {{ form.education_status }}
+
+                    {% for error in form.education_status.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- EDUCATION INFORMATION -->
+            <section class="form-section hidden" id="education-section">
+
+                <div class="section-heading">
+                    <div class="section-number">03</div>
+                    <div>
+                        <h2>Education Information</h2>
+                        <p class="section-description">
+                            Provide your qualification and academic details.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="field-group">
+
+                    <label for="{{ form.education.id_for_label }}">
+                        Education Level / Highest Qualification
+                    </label>
+
+                    {{ form.education }}
+
+                    {% for error in form.education.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- STUDENT DETAILS -->
+                <div id="student-details">
+
+                    <h3 class="academic-subheading">
+                        Current Institution Details
+                    </h3>
+
+                    <div class="field-grid">
+
+                        <div class="field-group">
+                            <label for="{{ form.institution_name.id_for_label }}">
+                                Institution Name
+                            </label>
+
+                            {{ form.institution_name }}
+
+                            {% for error in form.institution_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="{{ form.program_name.id_for_label }}">
+                                Degree / Program Name
+                            </label>
+
+                            {{ form.program_name }}
+
+                            {% for error in form.program_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="{{ form.current_year_semester.id_for_label }}">
+                                Current Year / Semester
+                            </label>
+
+                            {{ form.current_year_semester }}
+
+                            {% for error in form.current_year_semester.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACADEMIC MARKS -->
+                <div id="academic-marks">
+
+                    <h3 class="academic-subheading">
+                        Matriculation Results
+                    </h3>
+
+                    <div class="field-grid">
+
+                        <div class="field-group">
+                            <label for="{{ form.matric_obtained_marks.id_for_label }}">
+                                Obtained Marks
+                            </label>
+
+                            {{ form.matric_obtained_marks }}
+
+                            {% for error in form.matric_obtained_marks.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="{{ form.matric_total_marks.id_for_label }}">
+                                Total Marks
+                            </label>
+
+                            {{ form.matric_total_marks }}
+
+                            {% for error in form.matric_total_marks.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    {% if profile.matric_percentage != None %}
+                        <div class="percentage-note">
+                            Matric Percentage: {{ profile.matric_percentage }}%
+                        </div>
+                    {% endif %}
+
+
+                    <h3 class="academic-subheading">
+                        Intermediate Results
+                    </h3>
+
+                    <div class="field-grid">
+
+                        <div class="field-group">
+                            <label for="{{ form.intermediate_obtained_marks.id_for_label }}">
+                                Obtained Marks
+                            </label>
+
+                            {{ form.intermediate_obtained_marks }}
+
+                            {% for error in form.intermediate_obtained_marks.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="{{ form.intermediate_total_marks.id_for_label }}">
+                                Total Marks
+                            </label>
+
+                            {{ form.intermediate_total_marks }}
+
+                            {% for error in form.intermediate_total_marks.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    {% if profile.intermediate_percentage != None %}
+                        <div class="percentage-note">
+                            Intermediate Percentage: {{ profile.intermediate_percentage }}%
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- GPA INFORMATION -->
+                <div id="gpa-section">
+
+                    <h3 class="academic-subheading">
+                        Current Degree GPA / CGPA
+                    </h3>
+
+                    <div class="field-grid">
+
+                        <div class="field-group">
+                            <label for="{{ form.current_gpa.id_for_label }}">
+                                Current GPA / CGPA
+                            </label>
+
+                            {{ form.current_gpa }}
+
+                            {% for error in form.current_gpa.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="{{ form.gpa_scale.id_for_label }}">
+                                GPA Scale (e.g. 4.00 or 5.00)
+                            </label>
+
+                            {{ form.gpa_scale }}
+
+                            {% for error in form.gpa_scale.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="form-actions">
+
+                <button type="submit" class="save-button">
+                    Save Profile
+                </button>
+
+                <a href="{% url 'home' %}" class="back-link">
+                    Back to Dashboard
+                </a>
+
             </div>
-        </div>
 
-        <div class="section hidden" id="education-section">
-            <h3>Education Information</h3>
+        </form>
 
-            <label for="{{ form.education.id_for_label }}">
-                Education Level / Highest Qualification
-            </label>
-            {{ form.education }}
-
-            {% for error in form.education.errors %}
-                <p class="errors">{{ error }}</p>
-            {% endfor %}
-
-            <div id="student-details">
-                <label for="{{ form.institution_name.id_for_label }}">
-                    Institution Name
-                </label>
-                {{ form.institution_name }}
-
-                {% for error in form.institution_name.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                <label for="{{ form.program_name.id_for_label }}">
-                    Degree / Program Name
-                </label>
-                {{ form.program_name }}
-
-                {% for error in form.program_name.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                <label for="{{ form.current_year_semester.id_for_label }}">
-                    Current Year / Semester
-                </label>
-                {{ form.current_year_semester }}
-
-                {% for error in form.current_year_semester.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-            </div>
-
-            <div id="academic-marks">
-                <h3>Matric Marks</h3>
-
-                <label for="{{ form.matric_obtained_marks.id_for_label }}">
-                    Obtained Marks
-                </label>
-                {{ form.matric_obtained_marks }}
-
-                {% for error in form.matric_obtained_marks.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                <label for="{{ form.matric_total_marks.id_for_label }}">
-                    Total Marks
-                </label>
-                {{ form.matric_total_marks }}
-
-                {% for error in form.matric_total_marks.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                {% if profile.matric_percentage != None %}
-                    <p>Matric Percentage: {{ profile.matric_percentage }}%</p>
-                {% endif %}
-
-                <h3>Intermediate Marks</h3>
-
-                <label for="{{ form.intermediate_obtained_marks.id_for_label }}">
-                    Obtained Marks
-                </label>
-                {{ form.intermediate_obtained_marks }}
-
-                {% for error in form.intermediate_obtained_marks.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                <label for="{{ form.intermediate_total_marks.id_for_label }}">
-                    Total Marks
-                </label>
-                {{ form.intermediate_total_marks }}
-
-                {% for error in form.intermediate_total_marks.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                {% if profile.intermediate_percentage != None %}
-                    <p>Intermediate Percentage: {{ profile.intermediate_percentage }}%</p>
-                {% endif %}
-            </div>
-
-            <div id="gpa-section">
-                <h3>Current Degree GPA / CGPA</h3>
-
-                <label for="{{ form.current_gpa.id_for_label }}">
-                    Current GPA / CGPA
-                </label>
-                {{ form.current_gpa }}
-
-                {% for error in form.current_gpa.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-
-                <label for="{{ form.gpa_scale.id_for_label }}">
-                    GPA Scale (e.g. 4.00 or 5.00)
-                </label>
-                {{ form.gpa_scale }}
-
-                {% for error in form.gpa_scale.errors %}
-                    <p class="errors">{{ error }}</p>
-                {% endfor %}
-            </div>
-        </div>
-
-        <button type="submit">Save Profile</button>
-
-    </form>
-
-    <a class="back" href="{% url 'home' %}">
-        Back to Dashboard
-    </a>
+    </div>
 
 </div>
 
+{% endblock %}
+
+
+{% block extra_js %}
 <script>
+(function () {
+
     const profession = document.getElementById('id_profession');
     const educationStatus = document.getElementById('id_education_status');
 
@@ -316,6 +674,10 @@
     const studentDetails = document.getElementById('student-details');
     const academicMarks = document.getElementById('academic-marks');
     const gpaSection = document.getElementById('gpa-section');
+
+    if (!profession || !educationStatus) {
+        return;
+    }
 
     function updateEducationFields() {
 
@@ -352,7 +714,7 @@
     educationStatus.addEventListener('change', updateEducationFields);
 
     updateEducationFields();
-</script>
 
-</body>
-</html>
+})();
+</script>
+{% endblock %}

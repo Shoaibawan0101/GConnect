@@ -1,0 +1,141 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}GConnect | Pakistan's Government Opportunities Platform{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon">G</span>
+            <span class="brand-name">GConnect</span>
+        </a>
+
+        <nav class="main-nav">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'profile' %}">My Profile</a>
+                <a href="{% url 'scheme_list' %}">Schemes</a>
+                <a href="{% url 'saved_scheme_list' %}">Saved Schemes</a>
+
+                <form method="POST" action="{% url 'logout' %}" class="nav-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="{% url 'login' %}">Sign In</a>
+                <a href="{% url 'register' %}" class="nav-signup">Create Account</a>
+
+            {% endif %}
+
+        </nav>
+
+    </div>
+</header>
+
+{% if messages %}
+    <div class="message-container">
+        {% for message in messages %}
+            <div class="site-message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-about">
+            <a href="{% url 'home' %}" class="footer-brand">
+                <span class="footer-brand-icon">G</span>
+                GConnect
+            </a>
+
+            <p>
+                Pakistan's Unified Government Schemes and Opportunities
+                Platform. Discover scholarships, financial assistance,
+                youth initiatives and other public opportunities in one place.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">My Profile</a>
+                <a href="{% url 'scheme_list' %}">Browse Schemes</a>
+                <a href="{% url 'saved_scheme_list' %}">Saved Schemes</a>
+            {% else %}
+                <a href="{% url 'login' %}">Sign In</a>
+                <a href="{% url 'register' %}">Sign Up</a>
+            {% endif %}
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore Opportunities</h3>
+            <span>Scholarships</span>
+            <span>Financial Assistance</span>
+            <span>Youth Programs</span>
+            <span>Housing and Subsidies</span>
+            <span>Skills Development</span>
+        </div>
+
+        <div class="footer-column">
+            <h3>Important Information</h3>
+            <span>Eligibility Information</span>
+            <span>Required Documents</span>
+            <span>Official Application Links</span>
+            <span>Government Scheme Details</span>
+        </div>
+
+    </div>
+
+    <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong>
+        GConnect is an information platform. It is not a government
+        department and does not process scheme applications or make
+        eligibility decisions on behalf of government authorities.
+        Always verify application details through the relevant official source.
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; {% now "Y" %} GConnect.
+            All rights reserved.
+        </p>
+        <p>Pakistan's Unified Government Schemes and Opportunities Platform</p>
+    </div>
+
+</footer>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

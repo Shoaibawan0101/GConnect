@@ -1,95 +1,624 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | GConnect</title>
+{% extends 'accounts/base.html' %}
 
-    <style>
-        * {
-            box-sizing: border-box;
+{% block title %}Dashboard | GConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard {
+        max-width: 1200px;
+        margin: auto;
+        padding: 35px 22px 65px;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(120deg, #123f2b, #166534, #0f766e);
+        color: white;
+        border-radius: 18px;
+        padding: 42px;
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .welcome-banner::after {
+        content: "G";
+        position: absolute;
+        right: 45px;
+        top: -35px;
+        font-size: 190px;
+        font-weight: 800;
+        color: #ffffff;
+        opacity: .07;
+    }
+
+    .welcome-label {
+        display: inline-block;
+        background: #ffffff20;
+        border: 1px solid #ffffff45;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 12px;
+        margin-bottom: 17px;
+    }
+
+    .welcome-banner h1 {
+        color: white;
+        font-size: 32px;
+        margin: 0 0 13px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome-banner p {
+        color: #e2f5e8;
+        max-width: 700px;
+        line-height: 1.8;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-heading {
+        margin: 36px 0 19px;
+    }
+
+    .section-heading h2 {
+        color: #14532d;
+        font-size: 24px;
+        margin: 0 0 7px;
+    }
+
+    .section-heading p {
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .overview-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 4px 15px #0f172a08;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .overview-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 22px #0f172a12;
+    }
+
+    .overview-icon {
+        width: 49px;
+        height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #dcfce7;
+        color: #166534;
+        border-radius: 12px;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .overview-card h3 {
+        color: #14532d;
+        font-size: 19px;
+        margin: 0 0 12px;
+    }
+
+    .overview-card p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.75;
+        margin: 12px 0;
+    }
+
+    .status-pill {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-complete {
+        color: #166534;
+        background: #dcfce7;
+    }
+
+    .status-incomplete {
+        color: #b91c1c;
+        background: #fee2e2;
+    }
+
+    .progress-track {
+        height: 9px;
+        background: #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 15px 0;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #16a34a;
+        border-radius: 20px;
+    }
+
+    .region-note {
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 14px 0;
+    }
+
+    .dashboard-button {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 11px 16px;
+        background: #166534;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .dashboard-button:hover {
+        background: #14532d;
+        color: white;
+    }
+
+    .recommendation-section {
+        margin-top: 43px;
+    }
+
+    .scheme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 19px;
+    }
+
+    .scheme-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 3px 12px #0f172a08;
+    }
+
+    .scheme-category {
+        display: inline-block;
+        align-self: flex-start;
+        background: #dcfce7;
+        color: #166534;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .scheme-card h3 {
+        color: #14532d;
+        font-size: 18px;
+        line-height: 1.45;
+        margin: 14px 0 12px;
+    }
+
+    .scheme-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 4px 0;
+    }
+
+    .scheme-deadline {
+        margin-top: auto !important;
+        padding-top: 13px;
+    }
+
+    .scheme-card .dashboard-button {
+        align-self: flex-start;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #cbd5e1;
+        border-radius: 13px;
+        padding: 35px 22px;
+        text-align: center;
+    }
+
+    .empty-state h3 {
+        color: #14532d;
+        margin: 0 0 10px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 600px;
+        margin: 0 auto 12px;
+    }
+
+    .information-section {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 14px;
+        padding: 25px;
+        margin-top: 35px;
+    }
+
+    .information-section h2 {
+        color: #14532d;
+        margin: 0 0 10px;
+        font-size: 20px;
+    }
+
+    .information-section p {
+        color: #475569;
+        line-height: 1.8;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .disclaimer {
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 22px;
+    }
+
+    @media(max-width: 850px) {
+        .overview-grid,
+        .scheme-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
+        .welcome-banner::after {
+            right: 15px;
+            font-size: 140px;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .dashboard {
+            padding: 22px 14px 45px;
         }
 
-        header {
-            background: #14532d;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .welcome-banner {
+            padding: 28px 22px;
         }
 
-        main {
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            text-align: center;
+        .welcome-banner h1 {
+            font-size: 25px;
         }
 
-        button {
-            background: #166534;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
+        .welcome-banner::after {
+            display: none;
         }
-        .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
 
-.profile-link {
-    color: white;
-    text-decoration: none;
-    background: #166534;
-    padding: 12px 20px;
-    border-radius: 6px;
-}
+        .overview-grid,
+        .scheme-grid {
+            grid-template-columns: 1fr;
+        }
 
-.profile-link:hover {
-    background: #15803d;
-}
-    </style>
-</head>
+        .section-heading h2 {
+            font-size: 21px;
+        }
 
-<body>
+        .overview-card {
+            padding: 21px;
+        }
+    }
+</style>
+{% endblock %}
 
-<header>
-    <h2>GConnect</h2>
 
-    <div class="nav-links">
+{% block content %}
 
-        <a href="{% url 'profile' %}" class="profile-link">
-            My Profile
-        </a>
+<div class="dashboard">
 
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
 
-    </div>
-</header>
+        <span class="welcome-label">YOUR PERSONAL GCONNECT DASHBOARD</span>
 
-<main>
-    <h1>Welcome to GConnect!</h1>
+        <h1>Welcome back, {{ user.full_name }}!</h1>
 
-    <p>You are successfully logged in.</p>
+        <p>
+            Your gateway to government scholarships, financial assistance,
+            youth development programs and public opportunities across Pakistan.
+            Explore schemes relevant to your profile and registered province
+            from one convenient platform.
+        </p>
 
-    <p>Find government schemes and opportunities across Pakistan.</p>
-</main>
+    </section>
 
-</body>
-</html>
+
+    <!-- Dashboard Overview -->
+    <section class="section-heading">
+        <h2>Your Account Overview</h2>
+        <p>Manage your personal information and access your government opportunities.</p>
+    </section>
+
+
+    <section class="overview-grid">
+
+        <!-- Profile Overview -->
+        <article class="overview-card">
+
+            <div class="overview-icon">&#128100;</div>
+
+            <h3>My Profile</h3>
+
+            {% if profile %}
+
+                {% if profile_complete %}
+                    <span class="status-pill status-complete">
+                        Profile Complete
+                    </span>
+                {% else %}
+                    <span class="status-pill status-incomplete">
+                        Profile Incomplete
+                    </span>
+                {% endif %}
+
+                <p>
+                    Your profile is
+                    <strong>{{ completion_percentage }}%</strong>
+                    complete. Keep your information updated for
+                    accurate eligibility matching.
+                </p>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ completion_percentage }}%;">
+                    </div>
+                </div>
+
+            {% else %}
+
+                <span class="status-pill status-incomplete">
+                    Profile Not Created
+                </span>
+
+                <p>
+                    Create your profile to let GConnect check
+                    your eligibility for available opportunities.
+                </p>
+
+            {% endif %}
+
+            <a href="{% url 'profile' %}" class="dashboard-button">
+                Update My Profile
+            </a>
+
+        </article>
+
+
+        <!-- Eligible Schemes Overview -->
+        <article class="overview-card">
+
+            <div class="overview-icon">&#127793;</div>
+
+            <h3>Eligible Government Schemes</h3>
+
+            {% if profile_complete %}
+
+                <p>
+                    <strong>{{ eligible_scheme_count }}</strong>
+                    eligible scheme{{ eligible_scheme_count|pluralize }}
+                    currently match your profile.
+                </p>
+
+                <div class="region-note">
+                    Your available regions:
+                    Federal
+                    {% if profile.province %}
+                        and {{ profile.province.name }}.
+                    {% else %}
+                        only. Select your province in your profile for provincial opportunities.
+                    {% endif %}
+                </div>
+
+            {% else %}
+
+                <p>
+                    Complete your profile first. We will then
+                    check your information against scheme requirements.
+                </p>
+
+            {% endif %}
+
+            <a href="{% if profile_complete %}{% url 'scheme_list' %}{% else %}{% url 'profile' %}{% endif %}"
+               class="dashboard-button">
+                {% if profile_complete %}
+                    Browse Eligible Schemes
+                {% else %}
+                    Complete Profile
+                {% endif %}
+            </a>
+
+        </article>
+
+
+        <!-- Saved Schemes Overview -->
+        <article class="overview-card">
+
+            <div class="overview-icon">&#128278;</div>
+
+            <h3>My Saved Schemes</h3>
+
+            <p>
+                Keep important government opportunities organized.
+                Revisit saved scholarships, financial assistance
+                and other useful programs whenever you need them.
+            </p>
+
+            <a href="{% url 'saved_scheme_list' %}"
+               class="dashboard-button">
+                View Saved Schemes
+            </a>
+
+        </article>
+
+    </section>
+
+
+    <!-- Recommended Schemes -->
+    <section class="recommendation-section">
+
+        <div class="section-heading">
+            <h2>Recommended Opportunities</h2>
+            <p>
+                Government schemes matching your profile and registered province.
+            </p>
+        </div>
+
+
+        {% if not profile_complete %}
+
+            <div class="empty-state">
+
+                <h3>Complete Your Profile to Get Started</h3>
+
+                <p>
+                    Your profile information is needed to identify
+                    the government schemes for which you may qualify.
+                </p>
+
+                <a href="{% url 'profile' %}" class="dashboard-button">
+                    Complete My Profile
+                </a>
+
+            </div>
+
+
+        {% elif eligible_schemes %}
+
+            <div class="scheme-grid">
+
+                {% for scheme in eligible_schemes %}
+
+                    <article class="scheme-card">
+
+                        <span class="scheme-category">
+                            {{ scheme.category.name }}
+                        </span>
+
+                        <h3>{{ scheme.title }}</h3>
+
+                        <p>
+                            <strong>Region:</strong>
+                            {{ scheme.province.name }}
+                        </p>
+
+                        {% if scheme.organization %}
+                            <p>
+                                <strong>Organization:</strong>
+                                {{ scheme.organization }}
+                            </p>
+                        {% endif %}
+
+                        {% if scheme.deadline %}
+                            <p class="scheme-deadline">
+                                <strong>Deadline:</strong>
+                                {{ scheme.deadline|date:"d M Y" }}
+                            </p>
+                        {% else %}
+                            <p class="scheme-deadline">
+                                Application date not announced.
+                            </p>
+                        {% endif %}
+
+                        <a href="{% url 'scheme_detail' scheme.id %}"
+                           class="dashboard-button">
+                            View Scheme Details
+                        </a>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% if eligible_scheme_count > 3 %}
+
+                <div style="text-align:center; margin-top:25px;">
+                    <a href="{% url 'scheme_list' %}"
+                       class="dashboard-button">
+                        Explore All {{ eligible_scheme_count }} Eligible Schemes
+                    </a>
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <h3>No Matching Schemes Found</h3>
+
+                <p>
+                    Currently, no active schemes match all the
+                    eligibility criteria in your profile.
+                    Check again when new opportunities become available.
+                </p>
+
+                <a href="{% url 'scheme_list' %}" class="dashboard-button">
+                    Browse Eligible Schemes
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- About GConnect -->
+    <section class="information-section">
+
+        <h2>How GConnect Helps You</h2>
+
+        <p>
+            GConnect brings information about government scholarships,
+            financial assistance, youth programs and other opportunities
+            into one place. Your profile helps identify schemes matching
+            your eligibility information. You can review requirements,
+            access available official documents, save useful schemes
+            and visit the relevant government website to apply.
+        </p>
+
+    </section>
+
+
+    <p class="disclaimer">
+        <strong>Important:</strong>
+        GConnect is an information and eligibility guidance platform.
+        Eligibility recommendations do not guarantee selection or approval.
+        Final eligibility decisions and applications are handled by the
+        concerned government organizations through their official channels.
+    </p>
+
+</div>
+
+{% endblock %}

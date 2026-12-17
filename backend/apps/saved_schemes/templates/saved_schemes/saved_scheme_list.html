@@ -1,0 +1,316 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}My Saved Schemes | GConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .saved-page {
+        max-width: 1150px;
+        margin: 40px auto 65px;
+        padding: 0 22px;
+    }
+
+    .saved-hero {
+        background: linear-gradient(125deg, #14532d, #166534, #0f766e);
+        color: white;
+        padding: 35px;
+        border-radius: 17px;
+        margin-bottom: 30px;
+    }
+
+    .saved-hero h1 {
+        color: white;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .saved-hero p {
+        color: #e2e8f0;
+        line-height: 1.7;
+        max-width: 650px;
+    }
+
+    .saved-count {
+        display: inline-block;
+        margin-top: 17px;
+        background: #ffffff20;
+        border: 1px solid #ffffff50;
+        border-radius: 30px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .saved-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .saved-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 3px 12px #0f172a08;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .saved-card h2 {
+        color: #14532d;
+        font-size: 21px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+    }
+
+    .saved-description {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .saved-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .meta-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 11px;
+        min-width: 0;
+    }
+
+    .meta-item small {
+        display: block;
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+
+    .meta-item strong {
+        color: #1e293b;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .saved-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: auto;
+        padding-top: 5px;
+    }
+
+    .saved-button {
+        display: inline-block;
+        padding: 11px 15px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .view-button {
+        background: #166534;
+        color: white;
+    }
+
+    .remove-button {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .saved-button:hover {
+        opacity: .88;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 55px 25px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h2 {
+        color: #14532d;
+        margin-bottom: 12px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 550px;
+        margin: 0 auto 23px;
+    }
+
+    .empty-button {
+        display: inline-block;
+        background: #166534;
+        color: white;
+        padding: 12px 19px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media(max-width: 800px) {
+        .saved-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 550px) {
+        .saved-page {
+            padding: 0 14px;
+            margin-top: 23px;
+        }
+
+        .saved-hero {
+            padding: 25px 20px;
+        }
+
+        .saved-hero h1 {
+            font-size: 25px;
+        }
+
+        .saved-card {
+            padding: 19px;
+        }
+
+        .saved-meta {
+            grid-template-columns: 1fr;
+        }
+
+        .saved-actions {
+            flex-direction: column;
+        }
+
+        .saved-button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="saved-page">
+
+    <section class="saved-hero">
+        <h1>My Saved Schemes</h1>
+
+        <p>
+            Keep your important government schemes organized in one place.
+            Revisit their details, review requirements, and access official
+            application information whenever you need it.
+        </p>
+
+        <span class="saved-count">
+            {{ saved_schemes|length }} Saved Scheme{{ saved_schemes|length|pluralize }}
+        </span>
+    </section>
+
+    {% if saved_schemes %}
+
+        <div class="saved-grid">
+
+            {% for saved in saved_schemes %}
+
+                <article class="saved-card">
+
+                    <h2>{{ saved.scheme.title }}</h2>
+
+                    <p class="saved-description">
+                        {{ saved.scheme.description|truncatewords:35 }}
+                    </p>
+
+                    <div class="saved-meta">
+
+                        <div class="meta-item">
+                            <small>Organization</small>
+                            <strong>{{ saved.scheme.organization|default:"Not specified" }}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <small>Province</small>
+                            <strong>{{ saved.scheme.province.name }}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <small>Category</small>
+                            <strong>{{ saved.scheme.category.name }}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <small>Saved On</small>
+                            <strong>{{ saved.saved_at|date:"d M Y" }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="saved-actions">
+
+                        <a href="{% url 'scheme_detail' saved.scheme.id %}"
+                           class="saved-button view-button">
+                            View Scheme Details
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'remove_saved_scheme' saved.id %}"
+                              onsubmit="return confirm('Remove this scheme from your saved list?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="saved-button remove-button">
+                                Remove Saved Scheme
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <section class="empty-state">
+
+            <div class="empty-icon">&#128278;</div>
+
+            <h2>No Saved Schemes Yet</h2>
+
+            <p>
+                You haven't saved any government schemes yet.
+                Explore your eligible schemes and save the opportunities
+                that are important to you.
+            </p>
+
+            <a href="{% url 'scheme_list' %}" class="empty-button">
+                Explore Eligible Schemes
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

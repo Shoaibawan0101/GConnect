@@ -1,167 +1,412 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ scheme.title }} | GConnect</title>
+{% extends 'accounts/base.html' %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 25px;
-            background: #f4f6f9;
-            color: #222;
+{% block title %}{{ scheme.title }} | GConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-page {
+        max-width: 1100px;
+        margin: 35px auto 65px;
+        padding: 0 22px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 22px;
+        color: #166534;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .detail-hero {
+        background: linear-gradient(125deg, #14532d, #166534, #0f766e);
+        color: white;
+        padding: 38px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .detail-hero h1 {
+        color: white;
+        font-size: 32px;
+        line-height: 1.3;
+        margin: 15px 0;
+    }
+
+    .detail-hero p {
+        color: #e2e8f0;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: #ffffff20;
+        border: 1px solid #ffffff50;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 13px;
+    }
+
+    .detail-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 310px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .detail-section, .sidebar-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px #0f172a08;
+    }
+
+    .detail-section h2, .sidebar-card h2 {
+        color: #14532d;
+        font-size: 21px;
+        margin: 0 0 18px;
+    }
+
+    .detail-section h3 {
+        color: #1e293b;
+        font-size: 17px;
+    }
+
+    .detail-content {
+        color: #475569;
+        line-height: 1.85;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 15px;
+        border-radius: 10px;
+        min-width: 0;
+    }
+
+    .info-item small {
+        display: block;
+        color: #64748b;
+        margin-bottom: 7px;
+    }
+
+    .info-item strong {
+        color: #1e293b;
+        overflow-wrap: anywhere;
+    }
+
+    .action-button {
+        display: block;
+        text-align: center;
+        padding: 13px 17px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 12px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .save-button {
+        background: #166534;
+        color: white;
+    }
+
+    .application-button {
+        background: #0f766e;
+        color: white;
+    }
+
+    .back-button {
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+    .action-button:hover {
+        opacity: .9;
+    }
+
+    .document-item {
+        padding: 18px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .document-item:last-child {
+        border-bottom: none;
+    }
+
+    .document-item h3 {
+        margin: 0 0 9px;
+    }
+
+    .mandatory {
+        color: #b91c1c;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .optional {
+        color: #166534;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .download-button {
+        display: inline-block;
+        background: #ecfdf5;
+        color: #166534;
+        padding: 10px 14px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+    .empty-message {
+        color: #64748b;
+        line-height: 1.7;
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 9px;
+    }
+
+    .sidebar-note {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 800px) {
+        .detail-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 550px) {
+        .detail-page {
+            padding: 0 14px;
+            margin-top: 22px;
         }
 
-        .container {
-            max-width: 900px;
-            margin: auto;
+        .detail-hero {
+            padding: 25px 20px;
         }
 
-        .section {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        .detail-hero h1 {
+            font-size: 25px;
         }
 
-        h1, h2 {
-            color: #174c38;
+        .detail-section, .sidebar-card {
+            padding: 19px;
         }
 
-        .meta {
-            color: #555;
-            margin: 10px 0;
+        .info-grid {
+            grid-template-columns: 1fr;
         }
+    }
+</style>
+{% endblock %}
 
-        .document {
-            border-bottom: 1px solid #ddd;
-            padding: 12px 0;
-        }
+{% block content %}
 
-        .document:last-child {
-            border-bottom: none;
-        }
+<div class="detail-page">
 
-        .download {
-            display: inline-block;
-            margin-top: 8px;
-            color: #174c38;
-            font-weight: bold;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #174c38;
-            font-weight: bold;
-        }
-
-        .empty {
-            color: #666;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <a class="back" href="{% url 'scheme_list' %}">
-        &larr; Back to Schemes
+    <a class="back-link" href="{% url 'scheme_list' %}">
+        &larr; Back to Eligible Schemes
     </a>
 
-    <div class="section">
+    <section class="detail-hero">
+        <span class="hero-label">{{ scheme.category.name }}</span>
 
         <h1>{{ scheme.title }}</h1>
 
-        <p>{{ scheme.description }}</p>
-
-        <p class="meta">
-            <strong>Organization:</strong>
-            {{ scheme.organization|default:"Not specified" }}
+        <p>
+            {{ scheme.organization|default:"Government Scheme" }}
+            &nbsp; | &nbsp;
+            {{ scheme.province.name }}
         </p>
+    </section>
 
-        <p class="meta">
-            <strong>Province:</strong> {{ scheme.province.name }}
-        </p>
+    <div class="detail-layout">
 
-        <p class="meta">
-            <strong>Category:</strong> {{ scheme.category.name }}
-        </p>
+        <main>
 
-        <p class="meta">
-            <strong>Application Method:</strong>
-            {{ scheme.get_application_method_display }}
-        </p>
+            <section class="detail-section">
+                <h2>About This Scheme</h2>
 
-        <p class="meta">
-            <strong>Deadline:</strong>
-            {{ scheme.deadline|default:"Not announced" }}
-        </p>
+                <div class="detail-content">
+                    {{ scheme.description|linebreaks }}
+                </div>
+            </section>
 
-        {% if scheme.eligibility_summary %}
-            <h2>Eligibility</h2>
-            <p>{{ scheme.eligibility_summary|linebreaks }}</p>
-        {% endif %}
+            <section class="detail-section">
+                <h2>Scheme Information</h2>
 
-        {% if scheme.application_url %}
-            <a href="{{ scheme.application_url }}"
-               target="_blank"
-               rel="noopener noreferrer">
-                Official Application Link
-            </a>
-        {% endif %}
+                <div class="info-grid">
 
-    </div>
+                    <div class="info-item">
+                        <small>Organization</small>
+                        <strong>{{ scheme.organization|default:"Not specified" }}</strong>
+                    </div>
 
-    <div class="section">
+                    <div class="info-item">
+                        <small>Province</small>
+                        <strong>{{ scheme.province.name }}</strong>
+                    </div>
 
-        <h2>Required Documents</h2>
+                    <div class="info-item">
+                        <small>Category</small>
+                        <strong>{{ scheme.category.name }}</strong>
+                    </div>
 
-        {% for document in documents %}
+                    <div class="info-item">
+                        <small>Status</small>
+                        <strong>{{ scheme.get_status_display }}</strong>
+                    </div>
 
-            <div class="document">
+                    <div class="info-item">
+                        <small>Application Method</small>
+                        <strong>{{ scheme.get_application_method_display }}</strong>
+                    </div>
 
-                <h3>{{ document.name }}</h3>
+                    <div class="info-item">
+                        <small>Application Start Date</small>
+                        <strong>{{ scheme.start_date|default:"Not announced" }}</strong>
+                    </div>
 
-                <p>
-                    {% if document.is_mandatory %}
-                        <strong>Mandatory</strong>
-                    {% else %}
-                        Optional
-                    {% endif %}
+                    <div class="info-item">
+                        <small>Application Deadline</small>
+                        <strong>{{ scheme.deadline|default:"Not announced" }}</strong>
+                    </div>
+
+                </div>
+            </section>
+
+            {% if scheme.eligibility_summary %}
+            <section class="detail-section">
+                <h2>Eligibility Information</h2>
+                <div class="detail-content">
+                    {{ scheme.eligibility_summary|linebreaks }}
+                </div>
+            </section>
+            {% endif %}
+
+            {% if scheme.document_requirements %}
+            <section class="detail-section">
+                <h2>Required Documents</h2>
+                <div class="detail-content">
+                    {{ scheme.document_requirements|linebreaks }}
+                </div>
+            </section>
+            {% endif %}
+
+            {% if scheme.contact_information %}
+            <section class="detail-section">
+                <h2>Contact Information</h2>
+                <div class="detail-content">
+                    {{ scheme.contact_information|linebreaks }}
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="detail-section">
+                <h2>Official Documents and Forms</h2>
+
+                <p class="detail-content">
+                    Download available official forms and review the document requirements.
                 </p>
 
-                {% if document.description %}
-                    <p>{{ document.description|linebreaks }}</p>
-                {% endif %}
+                {% for document in documents %}
+                    <div class="document-item">
 
-                {% if document.attachment %}
-                    <a class="download"
-                       href="{{ document.attachment.url }}"
+                        <h3>{{ document.name }}</h3>
+
+                        {% if document.is_mandatory %}
+                            <span class="mandatory">Mandatory Document</span>
+                        {% else %}
+                            <span class="optional">Optional Document</span>
+                        {% endif %}
+
+                        {% if document.description %}
+                            <div class="detail-content">
+                                {{ document.description|linebreaks }}
+                            </div>
+                        {% endif %}
+
+                        {% if document.attachment %}
+                            <a class="download-button"
+                               href="{{ document.attachment.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Download Official Document
+                            </a>
+                        {% endif %}
+
+                    </div>
+                {% empty %}
+                    <p class="empty-message">
+                        No official documents have been added for this scheme yet.
+                    </p>
+                {% endfor %}
+            </section>
+
+        </main>
+
+        <aside>
+
+            <section class="sidebar-card">
+                <h2>Interested in This Scheme?</h2>
+
+                <p class="detail-content">
+                    Save this scheme to access its information easily later.
+                </p>
+
+                <form method="POST" action="{% url 'save_scheme' scheme.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="action-button save-button">
+                        + Save Scheme
+                    </button>
+                </form>
+
+                {% if scheme.application_url %}
+                    <a class="action-button application-button"
+                       href="{{ scheme.application_url }}"
                        target="_blank"
                        rel="noopener noreferrer">
-                        Download Official Document
+                        Visit Official Website &rarr;
                     </a>
                 {% endif %}
 
-            </div>
+                <a class="action-button back-button"
+                   href="{% url 'scheme_list' %}">
+                    Browse More Schemes
+                </a>
 
-        {% empty %}
+                <p class="sidebar-note">
+                    GConnect provides scheme information. Applications are submitted
+                    through the relevant official government platform.
+                </p>
+            </section>
 
-            <p class="empty">
-                No document requirements have been added for this scheme yet.
-            </p>
-
-        {% endfor %}
+        </aside>
 
     </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

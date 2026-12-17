@@ -1,109 +1,435 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Government Schemes | GConnect</title>
+{% extends 'accounts/base.html' %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 25px;
-            background: #f4f6f9;
-            color: #222;
+{% block title %}Government Schemes | GConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    .schemes-page {
+        max-width: 1200px;
+        margin: 38px auto;
+        padding: 0 22px 50px;
+        color: #263445;
+    }
+
+    .schemes-hero {
+        background: linear-gradient(120deg, #12345a, #1d527e);
+        color: white;
+        border-radius: 16px;
+        padding: 35px;
+        margin-bottom: 28px;
+    }
+
+    .schemes-hero h1 {
+        color: white;
+        font-size: 30px;
+        margin: 0 0 13px;
+    }
+
+    .schemes-hero p {
+        color: #e2eaf3;
+        line-height: 1.7;
+        max-width: 760px;
+        margin: 0 0 20px;
+    }
+
+    .province-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        padding: 9px 15px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .filter-panel {
+        background: white;
+        padding: 25px;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        margin-bottom: 32px;
+        box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+    }
+
+    .filter-panel h2 {
+        color: #12345a;
+        font-size: 20px;
+        margin: 0 0 18px;
+    }
+
+    .filter-form {
+        display: grid;
+        grid-template-columns: minmax(200px, 2fr) minmax(180px, 1fr) auto auto;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        width: 100%;
+        min-width: 0;
+        height: 46px;
+        padding: 10px 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: white;
+        font-size: 14px;
+        color: #263445;
+    }
+
+    .filter-form input:focus,
+    .filter-form select:focus {
+        outline: none;
+        border-color: #2873ad;
+        box-shadow: 0 0 0 3px rgba(40,115,173,0.12);
+    }
+
+    .search-button,
+    .clear-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        height: 46px;
+        padding: 0 19px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .search-button {
+        border: none;
+        background: #12345a;
+        color: white;
+    }
+
+    .search-button:hover {
+        background: #1d527e;
+    }
+
+    .clear-button {
+        color: #12345a;
+        background: #edf2f7;
+    }
+
+    .clear-button:hover {
+        background: #e2e8f0;
+    }
+
+    .results-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .results-heading h2 {
+        color: #12345a;
+        margin: 0;
+        font-size: 23px;
+    }
+
+    .results-count {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .scheme-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .scheme-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 17px rgba(15,23,42,0.045);
+        transition: transform 0.2s, box-shadow 0.2s;
+        min-width: 0;
+    }
+
+    .scheme-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 25px rgba(15,23,42,0.09);
+    }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .category-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #eaf1f8;
+        color: #24547c;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #e8f5ee;
+        color: #16734c;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-upcoming {
+        background: #fff4dc;
+        color: #98650c;
+    }
+
+    .status-closed {
+        background: #feecec;
+        color: #b42318;
+    }
+
+    .status-draft {
+        background: #edf0f4;
+        color: #475569;
+    }
+
+    .scheme-card h3 {
+        color: #12345a;
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 0 0 12px;
+    }
+
+    .scheme-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.75;
+        margin: 0 0 19px;
+    }
+
+    .scheme-meta {
+        border-top: 1px solid #edf0f4;
+        padding-top: 15px;
+        margin-top: auto;
+    }
+
+    .meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 7px 0;
+        font-size: 13px;
+    }
+
+    .meta-label {
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
+    .meta-value {
+        color: #334155;
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .scheme-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 19px;
+    }
+
+    .action-link,
+    .save-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+    }
+
+    .details-button {
+        background: #12345a;
+        color: white;
+    }
+
+    .details-button:hover {
+        background: #1d527e;
+    }
+
+    .apply-button {
+        background: #e8f5ee;
+        color: #16734c;
+    }
+
+    .apply-button:hover {
+        background: #d6eee0;
+    }
+
+    .save-button {
+        background: #edf2f7;
+        color: #12345a;
+    }
+
+    .save-button:hover {
+        background: #dce6f0;
+    }
+
+    .empty-state {
+        background: white;
+        text-align: center;
+        padding: 55px 25px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+    }
+
+    .empty-icon {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .empty-state h2 {
+        color: #12345a;
+        margin: 0 0 12px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 600px;
+        margin: 0 auto 20px;
+    }
+
+    .empty-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .empty-actions a {
+        text-decoration: none;
+        padding: 11px 17px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .primary-link {
+        background: #12345a;
+        color: white;
+    }
+
+    .secondary-link {
+        background: #edf2f7;
+        color: #12345a;
+    }
+
+    @media (max-width: 850px) {
+        .filter-form {
+            grid-template-columns: 1fr 1fr;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
+        .scheme-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .schemes-page {
+            margin-top: 22px;
+            padding: 0 13px 35px;
         }
 
-        h1 {
-            color: #174c38;
+        .schemes-hero {
+            padding: 24px 20px;
         }
 
-        .filters, .scheme-card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 18px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        .schemes-hero h1 {
+            font-size: 24px;
         }
 
-        input, select, button {
-            padding: 10px;
-            margin: 5px;
+        .filter-panel {
+            padding: 18px;
         }
 
-        button {
-            background: #174c38;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 4px;
+        .filter-form {
+            grid-template-columns: 1fr;
         }
 
-        .scheme-card h2 {
-            color: #174c38;
+        .scheme-card {
+            padding: 19px;
         }
 
-        .meta {
-            color: #666;
-            font-size: 14px;
+        .scheme-actions {
+            flex-direction: column;
         }
 
-        .apply-link {
-            display: inline-block;
-            margin-top: 10px;
-            color: #174c38;
-            font-weight: bold;
+        .scheme-actions > * {
+            width: 100%;
         }
+    }
+</style>
+{% endblock %}
 
-        .empty {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-        }
-    </style>
-</head>
 
-<body>
+{% block content %}
 
-<div class="container">
+<div class="schemes-page">
 
-    <h1>GConnect - Government Schemes</h1>
+    <section class="schemes-hero">
 
-    <p>
-        Discover government scholarships, financial assistance
-        and other opportunities.
-    </p>
+        <h1>Government Schemes and Opportunities</h1>
 
-    <p>
-        Your Province:
-        <strong>
+        <p>
+            Discover scholarships, financial assistance, youth development
+            programs, subsidies and other government opportunities.
+            GConnect helps you explore schemes according to your profile,
+            province and defined eligibility requirements.
+        </p>
+
+        <span class="province-badge">
+            Your Province:
             {% if user_province %}
                 {{ user_province.name }}
             {% else %}
                 Not selected
             {% endif %}
-        </strong>
-    </p>
+        </span>
 
-    {% if not user_province %}
-        <p>Please complete your profile and select your province
-        to view province-specific schemes.</p>
-    {% endif %}
+    </section>
 
-    <div class="filters">
 
-        <form method="GET">
+    <section class="filter-panel">
+
+        <h2>Find Government Schemes</h2>
+
+        <form method="GET" class="filter-form">
 
             <input
                 type="text"
                 name="q"
-                placeholder="Search schemes..."
+                placeholder="Search schemes or organizations..."
                 value="{{ search_query }}"
             >
 
@@ -122,73 +448,166 @@
                 {% endfor %}
             </select>
 
-            <button type="submit">Apply Filters</button>
+            <button type="submit" class="search-button">
+                Search
+            </button>
 
-            <a href="{% url 'scheme_list' %}">Clear Filters</a>
+            <a class="clear-button" href="{% url 'scheme_list' %}">
+                Clear Filters
+            </a>
 
         </form>
 
+    </section>
+
+
+    <div class="results-heading">
+        <h2>Eligible Schemes</h2>
+
+        <span class="results-count">
+            {{ schemes|length }} scheme{{ schemes|length|pluralize }} found
+        </span>
     </div>
 
-    <h2>Available Schemes</h2>
 
-    {% for scheme in schemes %}
+    {% if schemes %}
 
-        <div class="scheme-card">
+        <div class="scheme-grid">
 
-            <h2>{{ scheme.title }}</h2>
+            {% for scheme in schemes %}
 
-            <p>{{ scheme.description }}</p>
+                <article class="scheme-card">
 
-            <p class="meta">
-                Organization: {{ scheme.organization|default:"Not specified" }}
+                    <div class="card-top">
+
+                        <span class="category-badge">
+                            {{ scheme.category.name }}
+                        </span>
+
+                        <span class="status-badge
+                            {% if scheme.status == 'Upcoming' %}status-upcoming
+                            {% elif scheme.status == 'Closed' %}status-closed
+                            {% elif scheme.status == 'Draft' %}status-draft
+                            {% endif %}">
+                            {{ scheme.get_status_display }}
+                        </span>
+
+                    </div>
+
+
+                    <h3>{{ scheme.title }}</h3>
+
+                    <p class="scheme-description">
+                        {{ scheme.description|truncatewords:45 }}
+                    </p>
+
+
+                    <div class="scheme-meta">
+
+                        <div class="meta-row">
+                            <span class="meta-label">Organization</span>
+                            <span class="meta-value">
+                                {{ scheme.organization|default:"Not specified" }}
+                            </span>
+                        </div>
+
+                        <div class="meta-row">
+                            <span class="meta-label">Province</span>
+                            <span class="meta-value">
+                                {{ scheme.province.name }}
+                            </span>
+                        </div>
+
+                        <div class="meta-row">
+                            <span class="meta-label">Application Method</span>
+                            <span class="meta-value">
+                                {{ scheme.get_application_method_display }}
+                            </span>
+                        </div>
+
+                        <div class="meta-row">
+                            <span class="meta-label">Deadline</span>
+                            <span class="meta-value">
+                                {% if scheme.deadline %}
+                                    {{ scheme.deadline|date:"d M Y" }}
+                                {% else %}
+                                    Not announced
+                                {% endif %}
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="scheme-actions">
+
+                        <a
+                            class="action-link details-button"
+                            href="{% url 'scheme_detail' scheme.id %}"
+                        >
+                            View Details
+                        </a>
+
+
+                        <form method="POST"
+                              action="{% url 'save_scheme' scheme.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="save-button">
+                                + Save Scheme
+                            </button>
+                        </form>
+
+
+                        {% if scheme.application_url %}
+                            <a
+                                class="action-link apply-button"
+                                href="{{ scheme.application_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Official Application
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <section class="empty-state">
+
+            <div class="empty-icon">🔎</div>
+
+            <h2>No Eligible Schemes Found</h2>
+
+            <p>
+                No schemes currently match your profile, province
+                and selected search filters. You can update your
+                profile or clear your filters to check again.
             </p>
 
-            <p class="meta">
-                Province: {{ scheme.province.name }}
-            </p>
+            <div class="empty-actions">
 
-            <p class="meta">
-                Category: {{ scheme.category.name }}
-            </p>
-
-            <p class="meta">
-                Application Method: {{ scheme.get_application_method_display }}
-            </p>
-
-            <p class="meta">
-                Deadline:
-                {{ scheme.deadline|default:"Not announced" }}
-            </p>
-
-            {% if scheme.application_url %}
-                <a
-                    class="apply-link"
-                    href="{{ scheme.application_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Application Link
+                <a href="{% url 'profile' %}" class="primary-link">
+                    Update My Profile
                 </a>
-            {% endif %}
-            <a
-    class="apply-link"
-    href="{% url 'scheme_detail' scheme.id %}"
->
-    View Details
-</a>
 
-        </div>
+                <a href="{% url 'scheme_list' %}" class="secondary-link">
+                    Clear Filters
+                </a>
 
-    {% empty %}
+            </div>
 
-        <div class="empty">
-            <p>No schemes are currently available for your selection.</p>
-        </div>
+        </section>
 
-    {% endfor %}
+    {% endif %}
 
 </div>
 
-</body>
-</html>
+{% endblock %}
