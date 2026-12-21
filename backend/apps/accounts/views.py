@@ -1,4 +1,6 @@
-
+from django.shortcuts import get_object_or_404
+from .email_utils import verify_email_token
+from .models import User
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
@@ -10,6 +12,7 @@ from apps.schemes.models import Scheme
 from apps.eligibility.services import profile_qualifies_for_scheme
 
 
+
 def register_view(request):
     if request.user.is_authenticated:
         return redirect('home')
@@ -18,12 +21,32 @@ def register_view(request):
         form = RegistrationForm(request.POST)
 
         if form.is_valid():
-            form.save()
-            messages.success(
-                request,
-                "Your account has been created successfully. Please log in."
-            )
+            user = form.save(commit=False)
+            user.email_verified = False
+            user.is_active = False
+            user.save()
+
+            try:
+                from .email_utils import send_verification_email
+                send_verification_email(user, request)
+
+                messages.success(
+                    request,
+                    "Your account has been created. Please check your email and click the verification link."
+                )
+
+            except Exception:
+                user.delete()
+
+                messages.error(
+                    request,
+                    "We could not send the verification email. Please try registering again later."
+                )
+
+                return redirect('register')
+
             return redirect('login')
+
     else:
         form = RegistrationForm()
 
@@ -41,6 +64,17 @@ def login_view(request):
             cnic = form.cleaned_data['cnic']
             password = form.cleaned_data['password']
 
+            # Check whether the account exists and is unverified.
+            account = User.objects.filter(cnic=cnic).first()
+
+            if account and not account.email_verified:
+                if account.check_password(password):
+                    messages.warning(
+                        request,
+                        "Please verify your email address before logging in. Check your inbox."
+                    )
+                    return redirect('login')
+
             user = authenticate(
                 request,
                 username=cnic,
@@ -52,11 +86,11 @@ def login_view(request):
                 return redirect('home')
 
             messages.error(request, "Invalid CNIC or password.")
+
     else:
         form = LoginForm()
 
     return render(request, 'accounts/login.html', {'form': form})
-
 
 def logout_view(request):
     if request.method == 'POST':
@@ -111,3 +145,32 @@ def home_view(request):
     }
 
     return render(request, 'accounts/home.html', context)
+def verify_email_view(request, token):
+    user_id = verify_email_token(token)
+
+    if user_id is None:
+        messages.error(
+            request,
+            "This verification link is invalid or has expired."
+        )
+        return redirect('login')
+
+    user = get_object_or_404(User, pk=user_id)
+
+    if user.email_verified:
+        messages.info(
+            request,
+            "Your email address is already verified. Please log in."
+        )
+        return redirect('login')
+
+    user.email_verified = True
+    user.is_active = True
+    user.save(update_fields=['email_verified', 'is_active'])
+
+    messages.success(
+        request,
+        "Your email has been verified successfully. You can now log in."
+    )
+
+    return redirect('login')

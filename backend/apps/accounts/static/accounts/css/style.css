@@ -463,3 +463,29 @@ textarea {
         flex-direction: column;
     }
 }
+/* Navbar Logo */
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-header .brand img.site-logo {
+    width: 42px !important;
+    height: 42px !important;
+    max-width: 42px !important;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Footer Logo */
+.footer-brand img.footer-logo {
+    width: 40px !important;
+    height: 40px !important;
+    max-width: 40px !important;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+}

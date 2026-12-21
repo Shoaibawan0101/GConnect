@@ -8,6 +8,10 @@
 
     <title>{% block title %}GConnect | Pakistan's Government Opportunities Platform{% endblock %}</title>
 
+    <!-- GConnect Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'accounts/images/logo.png' %}">
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
 
     {% block extra_css %}{% endblock %}
@@ -18,9 +22,14 @@
 <header class="site-header">
     <div class="header-inner">
 
-        <a href="{% url 'home' %}" class="brand">
-            <span class="brand-icon">G</span>
-            <span class="brand-name">GConnect</span>
+        <!-- GConnect Navbar Logo -->
+       <a href="{% url 'home' %}" class="brand">
+        <img
+        src="{% static 'accounts/images/logo.png' %}"
+        alt="GConnect Logo"
+        style="width:42px !important; height:42px !important; max-width:42px !important; object-fit:contain; display:block; flex-shrink:0;"
+    >
+         <span class="brand-name">GConnect</span>
         </a>
 
         <nav class="main-nav">
@@ -72,10 +81,13 @@
     <div class="footer-inner">
 
         <div class="footer-about">
-            <a href="{% url 'home' %}" class="footer-brand">
-                <span class="footer-brand-icon">G</span>
-                GConnect
-            </a>
+
+            <!-- GConnect Footer Logo -->
+            <img
+             src="{% static 'accounts/images/logo.png' %}"
+             alt="GConnect Logo"
+             style="width:40px !important; height:40px !important; max-width:40px !important; object-fit:contain; display:inline-block;"
+             >
 
             <p>
                 Pakistan's Unified Government Schemes and Opportunities

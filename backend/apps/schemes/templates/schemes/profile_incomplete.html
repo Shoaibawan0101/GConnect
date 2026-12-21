@@ -7,82 +7,288 @@
     <title>Complete Your Profile | GConnect</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 40px 15px;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: #f5f8f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
         }
 
         .container {
-            max-width: 650px;
-            margin: 60px auto;
+            width: 100%;
+            max-width: 760px;
             background: white;
-            padding: 40px;
-            border-radius: 10px;
+            border-radius: 20px;
+            padding: 50px;
             text-align: center;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 15px 50px rgba(15, 55, 35, 0.09);
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: #064e35;
+            letter-spacing: -1px;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #16a36a;
+        }
+
+        .icon-circle {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #ecfdf3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
         }
 
         h1 {
-            color: #173b63;
+            color: #123d2b;
+            font-size: 30px;
             margin-bottom: 15px;
         }
 
-        p {
-            color: #555;
-            line-height: 1.7;
+        .description {
+            max-width: 570px;
+            margin: 0 auto;
+            color: #718078;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .progress-card {
+            max-width: 480px;
+            margin: 35px auto 25px;
+            padding: 22px;
+            background: #f8fbf9;
+            border: 1px solid #e3eee7;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #33483d;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .percentage {
+            color: #087348;
+            font-weight: 750;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8e4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #087348, #34b879);
+            border-radius: 20px;
+            width: {{ profile.completion_percentage|default:0 }}%;
+        }
+
+        .benefits {
+            max-width: 480px;
+            margin: 25px auto 30px;
+            text-align: left;
+        }
+
+        .benefits h3 {
+            font-size: 15px;
+            color: #234334;
+            margin-bottom: 15px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 12px;
+            color: #64756b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .check {
+            color: #087348;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
         }
 
         .profile-link {
             display: inline-block;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #1769aa;
+            padding: 14px 27px;
+            background: #087348;
             color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .profile-link:hover {
-            background: #104e82;
+            background: #065f3b;
+            transform: translateY(-2px);
         }
 
-        .percentage {
-            font-weight: bold;
-            color: #1769aa;
+        .dashboard-link {
+            display: inline-block;
+            padding: 14px 25px;
+            border: 1px solid #dce5df;
+            color: #426052;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .dashboard-link:hover {
+            background: #f5f8f6;
+        }
+
+        .footer-note {
+            color: #9ca9a0;
+            font-size: 11px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .profile-link,
+            .dashboard-link {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>Complete Your Profile First</h1>
+    <div class="brand">G<span>Connect</span></div>
 
-        <p>
-            Welcome to GConnect. To view government schemes
-            and check your eligibility, you must complete
-            your profile information first.
-        </p>
+    <div class="icon-circle">👤</div>
 
-        {% if profile %}
-            <p>
-                Your profile is currently
-                <span class="percentage">
-                    {{ profile.completion_percentage }}% complete.
-                </span>
-            </p>
-        {% else %}
-            <p>You have not created your profile yet.</p>
-        {% endif %}
+    <h1>Complete Your Profile First</h1>
+
+    <p class="description">
+        You're almost ready to explore government schemes!
+        Please complete your profile so GConnect can check
+        your eligibility and show you the opportunities
+        relevant to your information.
+    </p>
+
+    <div class="progress-card">
+
+        <div class="progress-header">
+            <span>Profile Completion</span>
+
+            <span class="percentage">
+                {% if profile %}
+                    {{ profile.completion_percentage }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"></div>
+        </div>
+
+    </div>
+
+    <div class="benefits">
+
+        <h3>Why complete your profile?</h3>
+
+        <div class="benefit">
+            <span class="check">✓</span>
+            <span>Discover schemes available for your province.</span>
+        </div>
+
+        <div class="benefit">
+            <span class="check">✓</span>
+            <span>Check eligibility using your education, age and other details.</span>
+        </div>
+
+        <div class="benefit">
+            <span class="check">✓</span>
+            <span>Receive notifications about matching government opportunities.</span>
+        </div>
+
+    </div>
+
+    <div class="actions">
 
         <a href="{% url 'profile' %}" class="profile-link">
-            Complete My Profile
+            Complete My Profile →
+        </a>
+
+        <a href="{% url 'home' %}" class="dashboard-link">
+            Back to Dashboard
         </a>
 
     </div>
+
+    <div class="footer-note">
+        © 2026 GConnect · Government Opportunities Platform
+    </div>
+
+</div>
 
 </body>
 </html>

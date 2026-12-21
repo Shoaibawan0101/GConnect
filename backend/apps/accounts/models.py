@@ -1,6 +1,10 @@
 
 from django.db import models
-from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
+from django.contrib.auth.models import (
+    AbstractBaseUser,
+    PermissionsMixin,
+    BaseUserManager
+)
 
 
 class UserManager(BaseUserManager):
@@ -37,6 +41,7 @@ class UserManager(BaseUserManager):
 
         user.is_staff = True
         user.is_superuser = True
+        user.email_verified = True
         user.save(using=self._db)
 
         return user
@@ -48,6 +53,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True)
     full_name = models.CharField(max_length=150)
     contact_number = models.CharField(max_length=20)
+
+    email_verified = models.BooleanField(default=True)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)

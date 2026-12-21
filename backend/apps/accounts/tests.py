@@ -34,6 +34,10 @@ class AuthenticationTests(TestCase):
         self.assertTrue(
             user.check_password('GConnectTest#2026')
         )
+        # Simulate successful email verification
+        user.email_verified = True
+        user.is_active = True
+        user.save(update_fields=['email_verified', 'is_active'])
 
         # 3. Login using CNIC and password
         response = self.client.post(
